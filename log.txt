@@ -1,0 +1,2 @@
+Processo executado com sucesso
+Total de divergências: 2

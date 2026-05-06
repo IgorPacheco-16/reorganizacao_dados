@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Reorganização de Dados</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .container {
+            background-color: #1e293b;
+            padding: 30px;
+            border-radius: 10px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.5);
+        }
+
+        input {
+            margin: 10px 0;
+        }
+
+        button {
+            background-color: #38bdf8;
+            border: none;
+            padding: 10px 20px;
+            color: black;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0ea5e9;
+        }
+
+        .erros {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .erro {
+            background-color: #7f1d1d;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .downloads {
+            margin-top: 20px;
+        }
+
+        a {
+            color: #38bdf8;
+            text-decoration: none;
+            display: block;
+            margin-top: 10px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Reorganização de Dados</h1>
+
+<div class="container">
+    <form action="/processar" method="post" enctype="multipart/form-data">
+        <p>Arquivo do Sistema:</p>
+        <input type="file" name="sistema" required>
+
+        <p>Arquivo de Mercado:</p>
+        <input type="file" name="mercado" required>
+
+        <br><br>
+        <button type="submit">Processar</button>
+    </form>
+
+    {% if tempo %}
+        <div style="margin-top: 20px; color: #22c55e;">
+            ✔ Processado em {{ tempo }} segundos
+        </div>
+    {% endif %}
+
+    {% if erros %}
+        <div class="erros">
+            <h3>Divergências encontradas:</h3>
+
+            {% for erro in erros %}
+                <div class="erro">{{ erro }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="downloads">
+            <a href="/download/relatorio">⬇ Baixar Relatório</a>
+            <a href="/download/corrigido">⬇ Baixar Arquivo Corrigido</a>
+            <a href="/download/dashboard">⬇ Baixar Dashboard (PDF)</a>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
